@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos Python com Sistema Operacional</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #222;
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 5px;
+        }
+        pre {
+            background-color: #eee;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        code {
+            font-family: Consolas, monospace;
+            color: #d6336c;
+        }
+        p {
+            margin: 10px 0;
+        }
+        ul {
+            margin: 10px 0 20px 20px;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #222;
+            color: #fff;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Projetos Python com Sistema Operacional</h1>
+    </header>
+
+    <div class="container">
+        <h2>1. Explorador de Arquivos Automático</h2>
+        <p>Este projeto percorre pastas no seu computador e cria um relatório com o caminho e tamanho dos arquivos.</p>
+        <pre><code>import os
+import csv
+
+caminho = "C:/Users/SeuUsuario/Documents"
+relatorio = []
+
+for root, dirs, files in os.walk(caminho):
+    for file in files:
+        caminho_completo = os.path.join(root, file)
+        tamanho = os.path.getsize(caminho_completo)
+        relatorio.append([caminho_completo, tamanho])
+
+with open("relatorio_arquivos.csv", "w", newline="", encoding="utf-8") as f:
+    writer = csv.writer(f)
+    writer.writerow(["Caminho", "Tamanho (bytes)"])
+    writer.writerows(relatorio)
+
+print("Relatório gerado com sucesso!")</code></pre>
+        <p><strong>Dicas:</strong></p>
+        <ul>
+            <li>Substitua o caminho pelo diretório que deseja analisar.</li>
+            <li>Você pode filtrar por extensões de arquivos, como ".txt" ou ".jpg".</li>
+            <li>O relatório será salvo em CSV, podendo ser aberto no Excel.</li>
+        </ul>
+
+        <h2>2. Monitoramento do Sistema</h2>
+        <p>Este projeto mostra uso de CPU, memória e os 5 processos que mais consomem memória.</p>
+        <pre><code>import psutil
+
+print(f"CPU: {psutil.cpu_percent()}%")
+print(f"Memória usada: {psutil.virtual_memory().percent}%")
+
+print("\n5 maiores processos por uso de memória:")
+processos = [(p.info['name'], p.info['memory_percent']) for p in psutil.process_iter(['name','memory_percent'])]
+processos.sort(key=lambda x: x[1], reverse=True)
+
+for nome, mem in processos[:5]:
+    print(f"{nome}: {mem:.2f}%")</code></pre>
+        <p><strong>Dicas:</strong></p>
+        <ul>
+            <li>Instale a biblioteca psutil com <code>pip install psutil</code>.</li>
+            <li>Você pode alterar para mostrar mais processos ou incluir CPU de cada processo.</li>
+        </ul>
+
+        <h2>3. Abrir Programas e Pastas Automaticamente</h2>
+        <p>Abre aplicativos ou pastas diretamente do Python.</p>
+        <pre><code>import os
+import subprocess
+
+# Abrir o bloco de notas no Windows
+subprocess.Popen("notepad.exe")
+
+# Abrir uma pasta
+os.startfile("C:/Users/SeuUsuario/Documents")</code></pre>
+        <p><strong>Dicas:</strong></p>
+        <ul>
+            <li>No Linux/Mac, substitua <code>os.startfile</code> por <code>subprocess.Popen(["open","/caminho/da/pasta"])</code>.</li>
+            <li>É possível criar um menu interativo para abrir vários programas diferentes.</li>
+        </ul>
+
+        <h2>4. Contagem Regressiva para Desligamento</h2>
+        <p>Faz uma contagem regressiva e executa comando de desligamento.</p>
+        <pre><code>import os
+import time
+
+tempo = 10  # segundos
+for i in range(tempo, 0, -1):
+    print(f"Desligando em {i} segundos...")
+    time.sleep(1)
+
+# Comentar esta linha para não desligar de verdade
+# os.system("shutdown /s /t 1")  # Windows
+# os.system("sudo shutdown -h now")  # Linux/Mac</code></pre>
+        <p><strong>Dicas:</strong></p>
+        <ul>
+            <li>Teste apenas a contagem antes de usar o comando real de desligamento.</li>
+            <li>Você pode alterar para reiniciar ou hibernar conforme o comando do SO.</li>
+        </ul>
+    </div>
+
+    <footer>
+        <p>Documentação criada por Thiago Pereira Sousa</p>
+    </footer>
+</body>
+</html>
